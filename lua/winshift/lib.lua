@@ -592,7 +592,12 @@ function M.start_swap_mode()
     local tree = M.get_layout_tree()
     local cur_leaf = M.find_leaf(tree, cur_win)
     local target_leaf = M.find_leaf(tree, target)
-    M.swap_leaves(cur_leaf, target_leaf)
+    local swapped, swap_err = utils.no_win_event_call(function()
+      M.swap_leaves(cur_leaf, target_leaf)
+    end)
+    if not swapped then
+      error(swap_err)
+    end
   end)
 
   if conf.highlight_moving_win then
